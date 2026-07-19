@@ -1,1466 +1,299 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<style>
+    .site-header {
+        --header-primary: #b38b42;
+        --header-primary-light: #e4c783;
+        width: 100%;
+        min-height: 90px;
+        position: relative;
+        z-index: 999;
+        background: rgba(18, 18, 18, 0.98);
+        border-bottom: 1px solid rgba(179, 139, 66, 0.35);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+    }
 
-<head>
-    <meta charset="UTF-8">
+    .site-header *,
+    .site-header *::before,
+    .site-header *::after {
+        box-sizing: border-box;
+    }
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    .site-header a {
+        color: inherit;
+        text-decoration: none;
+    }
 
-    <meta
-        name="description"
-        content="تواصل مع المنزل الراقي للاستفسار عن خدماتنا وطلب عرض سعر."
-    >
+    .header-container {
+        width: min(1200px, calc(100% - 40px));
+        min-height: 90px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
 
-    <title>اتصل بنا | المنزل الراقي</title>
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
 
-    <style>
-        :root {
-            --primary-color: #b38b42;
-            --primary-light: #e6ca87;
-            --primary-dark: #876329;
-            --dark-color: #161616;
-            --text-color: #292929;
-            --muted-color: #707070;
-            --background-color: #f7f4ed;
-            --white-color: #ffffff;
-            --border-color: #e2dacb;
-            --success-color: #17733b;
-            --error-color: #b42318;
-            --shadow: 0 20px 55px rgba(45, 34, 18, 0.12);
-        }
+    .brand-logo {
+        display: block;
+        width: 66px;
+        height: 66px;
+        padding: 3px;
+        object-fit: cover;
+        border: 3px solid var(--header-primary);
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(179, 139, 66, 0.15), 0 8px 22px rgba(0, 0, 0, 0.32);
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    .brand-name {
+        color: #fff;
+        font-size: 23px;
+        font-weight: 800;
+    }
 
-        body {
-            min-height: 100vh;
-            font-family: Tahoma, Arial, sans-serif;
-            color: var(--text-color);
-            background: var(--background-color);
-            line-height: 1.8;
-        }
+    .brand-description {
+        color: #ccc;
+        font-size: 12px;
+    }
 
-        button,
-        input,
-        textarea,
-        select {
-            font: inherit;
-        }
+    .navigation {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 
-        a {
-            text-decoration: none;
-        }
+    .navigation-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
 
-        img {
-            max-width: 100%;
-        }
+    .navigation-link {
+        min-height: 44px;
+        padding: 10px 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        color: #f2f2f2 !important;
+        font-size: 15px;
+        font-weight: 700;
+        transition: 0.25s ease;
+    }
 
-        /*
-         * المكان الذي سيتم وضع header.html داخله.
-         */
-        #header-container {
-            position: relative;
-            z-index: 1000;
+    .navigation-link:hover,
+    .navigation-link.active {
+        color: var(--header-primary) !important;
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-button {
+        min-height: 46px;
+        padding: 11px 22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 12px;
+        color: #141414 !important;
+        background: linear-gradient(135deg, var(--header-primary-light), var(--header-primary));
+        font-size: 15px;
+        font-weight: 800;
+        box-shadow: 0 10px 24px rgba(179, 139, 66, 0.25);
+        transition: 0.25s ease;
+    }
+
+    .contact-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(179, 139, 66, 0.38);
+    }
+
+    .menu-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .menu-toggle-lines {
+        width: 22px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .menu-toggle-lines span {
+        width: 100%;
+        height: 2px;
+        border-radius: 4px;
+        background: #fff;
+        transition: 0.25s ease;
+    }
+
+    .menu-toggle.active .menu-toggle-lines span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active .menu-toggle-lines span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active .menu-toggle-lines span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width: 900px) {
+        .header-container {
+            width: min(100% - 24px, 1200px);
             min-height: 80px;
         }
 
-        .header-loading {
-            min-height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            color: #ffffff;
-            background: #161616;
-            font-size: 14px;
+        .brand-logo {
+            width: 58px;
+            height: 58px;
         }
 
-        .loading-circle {
-            width: 24px;
-            height: 24px;
-            border: 3px solid rgba(255, 255, 255, 0.25);
-            border-top-color: var(--primary-light);
-            border-radius: 50%;
-            animation: rotateLoading 0.8s linear infinite;
+        .brand-name {
+            font-size: 19px;
         }
 
-        @keyframes rotateLoading {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .header-error {
-            min-height: 80px;
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            color: #ffffff;
-            background: #161616;
-            border-bottom: 1px solid rgba(179, 139, 66, 0.4);
-        }
-
-        .header-error a {
-            padding: 9px 18px;
-            border-radius: 10px;
-            color: #161616;
-            background: var(--primary-light);
-            font-weight: 800;
-        }
-
-        .hero {
-            min-height: 430px;
-            padding: 90px 20px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background:
-                linear-gradient(
-                    rgba(16, 16, 16, 0.88),
-                    rgba(16, 16, 16, 0.93)
-                ),
-                radial-gradient(
-                    circle at top right,
-                    rgba(179, 139, 66, 0.55),
-                    transparent 43%
-                ),
-                #171717;
-        }
-
-        .hero::before,
-        .hero::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            border: 1px solid rgba(230, 202, 135, 0.22);
-        }
-
-        .hero::before {
-            width: 460px;
-            height: 460px;
-            top: -280px;
-            right: -100px;
-        }
-
-        .hero::after {
-            width: 320px;
-            height: 320px;
-            bottom: -190px;
-            left: -80px;
-        }
-
-        .hero-content {
-            width: min(760px, 100%);
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-label {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 7px 17px;
-            margin-bottom: 18px;
-            border: 1px solid rgba(230, 202, 135, 0.34);
-            border-radius: 50px;
-            color: var(--primary-light);
-            background: rgba(179, 139, 66, 0.1);
-            font-size: 14px;
-            font-weight: 800;
-        }
-
-        .hero-title {
-            margin-bottom: 18px;
-            color: var(--white-color);
-            font-size: clamp(36px, 6vw, 63px);
-            font-weight: 900;
-            line-height: 1.3;
-        }
-
-        .hero-title span {
-            color: var(--primary-light);
-        }
-
-        .hero-description {
-            max-width: 670px;
-            margin: auto;
-            color: #dedede;
-            font-size: 17px;
-        }
-
-        .contact-section {
-            padding: 85px 20px;
-        }
-
-        .contact-container {
-            width: min(1200px, 100%);
-            margin: auto;
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 35px;
-            align-items: start;
-        }
-
-        .information-card,
-        .form-card {
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            border-radius: 26px;
-            background: rgba(255, 255, 255, 0.96);
-            box-shadow: var(--shadow);
-        }
-
-        .information-card {
-            padding: 35px;
-            position: sticky;
-            top: 25px;
-        }
-
-        .form-card {
-            padding: 38px;
-        }
-
-        .section-label {
-            display: inline-block;
-            margin-bottom: 8px;
-            color: var(--primary-dark);
-            font-size: 14px;
-            font-weight: 900;
-        }
-
-        .section-title {
-            margin-bottom: 12px;
-            color: var(--dark-color);
-            font-size: clamp(27px, 4vw, 39px);
-            line-height: 1.4;
-        }
-
-        .section-description {
-            margin-bottom: 28px;
-            color: var(--muted-color);
-            font-size: 15px;
-        }
-
-        .contact-list {
-            display: grid;
-            gap: 16px;
-        }
-
-        .contact-item {
-            min-height: 88px;
-            padding: 17px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border: 1px solid #eee6d8;
-            border-radius: 17px;
-            color: inherit;
-            background: #fcfaf6;
-            transition:
-                transform 0.25s ease,
-                border-color 0.25s ease,
-                box-shadow 0.25s ease;
-        }
-
-        .contact-item:hover {
-            transform: translateY(-3px);
-            border-color: rgba(179, 139, 66, 0.55);
-            box-shadow: 0 12px 25px rgba(66, 48, 21, 0.08);
-        }
-
-        .contact-icon {
-            width: 52px;
-            height: 52px;
-            flex-shrink: 0;
-            border-radius: 15px;
-            display: grid;
-            place-items: center;
-            color: var(--dark-color);
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--primary-light),
-                    var(--primary-color)
-                );
-            font-size: 23px;
-        }
-
-        .contact-item-text {
-            min-width: 0;
-        }
-
-        .contact-item-title {
-            display: block;
-            margin-bottom: 2px;
-            color: var(--dark-color);
-            font-size: 15px;
-            font-weight: 900;
-        }
-
-        .contact-item-value {
-            display: block;
-            color: var(--muted-color);
-            font-size: 14px;
-            overflow-wrap: anywhere;
-        }
-
-        .direct-buttons {
-            margin-top: 24px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .direct-button {
-            min-height: 52px;
-            padding: 12px 15px;
-            border-radius: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            color: #ffffff;
-            font-weight: 900;
-            transition:
-                transform 0.25s ease,
-                filter 0.25s ease;
-        }
-
-        .direct-button:hover {
-            transform: translateY(-3px);
-            filter: brightness(1.08);
-        }
-
-        .phone-button {
-            background: var(--dark-color);
-        }
-
-        .whatsapp-button {
-            background: #16864a;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 19px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .form-label {
-            color: var(--dark-color);
-            font-size: 14px;
-            font-weight: 900;
-        }
-
-        .required-mark {
-            color: var(--error-color);
-        }
-
-        .form-control {
-            width: 100%;
-            min-height: 55px;
-            padding: 13px 15px;
-            border: 1px solid #dad3c6;
-            border-radius: 13px;
-            outline: none;
-            color: var(--text-color);
-            background: #ffffff;
-            transition:
-                border-color 0.2s ease,
-                box-shadow 0.2s ease;
-        }
-
-        .form-control::placeholder {
-            color: #9a9a9a;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 4px rgba(179, 139, 66, 0.12);
-        }
-
-        .form-control.invalid {
-            border-color: var(--error-color);
-            box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.08);
-        }
-
-        textarea.form-control {
-            min-height: 160px;
-            resize: vertical;
-        }
-
-        .field-error {
-            min-height: 20px;
-            color: var(--error-color);
-            font-size: 12px;
-        }
-
-        .submit-button {
-            width: 100%;
-            min-height: 57px;
-            margin-top: 5px;
-            border: 0;
-            border-radius: 14px;
-            cursor: pointer;
-            color: var(--dark-color);
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--primary-light),
-                    var(--primary-color)
-                );
-            font-weight: 900;
-            box-shadow: 0 13px 27px rgba(179, 139, 66, 0.25);
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
-        }
-
-        .submit-button:hover:not(:disabled) {
-            transform: translateY(-3px);
-            box-shadow: 0 17px 34px rgba(179, 139, 66, 0.36);
-        }
-
-        .submit-button:disabled {
-            cursor: not-allowed;
-            opacity: 0.65;
-        }
-
-        .form-message {
+        .brand-description {
             display: none;
-            margin-top: 16px;
-            padding: 13px 15px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 800;
         }
 
-        .form-message.success {
+        .menu-toggle {
             display: block;
-            color: var(--success-color);
-            border: 1px solid rgba(23, 115, 59, 0.2);
-            background: rgba(23, 115, 59, 0.08);
         }
 
-        .form-message.error {
-            display: block;
-            color: var(--error-color);
-            border: 1px solid rgba(180, 35, 24, 0.2);
-            background: rgba(180, 35, 24, 0.08);
+        .navigation {
+            position: absolute;
+            top: calc(100% + 1px);
+            right: 12px;
+            left: 12px;
+            padding: 18px;
+            display: none;
+            flex-direction: column;
+            align-items: stretch;
+            border: 1px solid rgba(179, 139, 66, 0.25);
+            border-radius: 0 0 18px 18px;
+            background: rgba(18, 18, 18, 0.99);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
         }
 
-        .map-section {
-            padding: 0 20px 85px;
+        .navigation.active {
+            display: flex;
         }
 
-        .map-container {
-            width: min(1200px, 100%);
-            margin: auto;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            border-radius: 25px;
-            background: var(--white-color);
-            box-shadow: var(--shadow);
-        }
-
-        .map-heading {
-            padding: 25px 30px;
-        }
-
-        .map-title {
-            color: var(--dark-color);
-            font-size: 27px;
-        }
-
-        .map-description {
-            color: var(--muted-color);
-            font-size: 14px;
-        }
-
-        .map-frame {
+        .navigation-list {
             width: 100%;
-            height: 390px;
-            display: block;
-            border: 0;
+            flex-direction: column;
+            align-items: stretch;
         }
 
-        .site-footer {
-            padding: 32px 20px;
-            text-align: center;
-            color: #c9c9c9;
-            background: var(--dark-color);
-            border-top: 1px solid rgba(179, 139, 66, 0.35);
+        .navigation-link,
+        .contact-button {
+            width: 100%;
         }
 
-        .site-footer strong {
-            color: var(--primary-light);
+        .navigation-link {
+            justify-content: flex-start;
         }
+    }
+</style>
 
-        @media (max-width: 900px) {
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .information-card {
-                position: static;
-            }
-        }
-
-        @media (max-width: 650px) {
-            .hero {
-                min-height: 370px;
-                padding: 65px 17px;
-            }
-
-            .hero-description {
-                font-size: 15px;
-            }
-
-            .contact-section {
-                padding: 55px 15px;
-            }
-
-            .information-card,
-            .form-card {
-                padding: 24px 19px;
-                border-radius: 20px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .form-group.full-width {
-                grid-column: auto;
-            }
-
-            .direct-buttons {
-                grid-template-columns: 1fr;
-            }
-
-            .map-section {
-                padding: 0 15px 55px;
-            }
-
-            .map-heading {
-                padding: 22px 20px;
-            }
-
-            .map-frame {
-                height: 310px;
-            }
-
-            .header-error {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<!-- سيتم استدعاء محتوى header.html داخل هذا العنصر -->
-<div id="header-container">
-    <div class="header-loading">
-        <span class="loading-circle" aria-hidden="true"></span>
-        <span>جارٍ تحميل الشريط العلوي...</span>
-    </div>
-</div>
-
-<main>
-
-    <section class="hero">
-        <div class="hero-content">
-
-            <span class="hero-label">
-                نحن بالقرب منك
+<header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="brand" aria-label="الانتقال إلى الصفحة الرئيسية">
+            <img src="media/ttt.png" alt="شعار المنزل الراقي" class="brand-logo" onerror="this.style.display='none'">
+            <span class="brand-text">
+                <span class="brand-name">المنزل الراقي</span>
+                <span class="brand-description">أناقة وجودة تليق بمنزلك</span>
             </span>
-
-            <h1 class="hero-title">
-                تواصل مع
-                <span>المنزل الراقي</span>
-            </h1>
-
-            <p class="hero-description">
-                نسعد باستقبال استفساراتك وطلباتك، وسيقوم فريقنا
-                بالتواصل معك لتقديم الخدمة المناسبة بأعلى مستوى
-                من الجودة والاهتمام.
-            </p>
-
-        </div>
-    </section>
-
-    <section class="contact-section">
-        <div class="contact-container">
-
-            <aside class="information-card">
-
-                <span class="section-label">
-                    معلومات التواصل
-                </span>
-
-                <h2 class="section-title">
-                    يسعدنا خدمتك
-                </h2>
-
-                <p class="section-description">
-                    تواصل معنا مباشرة أو أرسل طلبك من خلال النموذج،
-                    وسيقوم فريق المنزل الراقي بالرد عليك.
-                </p>
-
-                <div class="contact-list">
-
-                    <a
-                        href="tel:+966500000000"
-                        class="contact-item"
-                    >
-                        <span
-                            class="contact-icon"
-                            aria-hidden="true"
-                        >
-                            ☎
-                        </span>
-
-                        <span class="contact-item-text">
-                            <span class="contact-item-title">
-                                رقم الهاتف
-                            </span>
-
-                            <span
-                                class="contact-item-value"
-                                dir="ltr"
-                            >
-                                +966 50 000 0000
-                            </span>
-                        </span>
-                    </a>
-
-                    <a
-                        href="mailto:info@example.com"
-                        class="contact-item"
-                    >
-                        <span
-                            class="contact-icon"
-                            aria-hidden="true"
-                        >
-                            ✉
-                        </span>
-
-                        <span class="contact-item-text">
-                            <span class="contact-item-title">
-                                البريد الإلكتروني
-                            </span>
-
-                            <span class="contact-item-value">
-                                info@example.com
-                            </span>
-                        </span>
-                    </a>
-
-                    <div class="contact-item">
-                        <span
-                            class="contact-icon"
-                            aria-hidden="true"
-                        >
-                            📍
-                        </span>
-
-                        <span class="contact-item-text">
-                            <span class="contact-item-title">
-                                العنوان
-                            </span>
-
-                            <span class="contact-item-value">
-                                الرياض، المملكة العربية السعودية
-                            </span>
-                        </span>
-                    </div>
-
-                    <div class="contact-item">
-                        <span
-                            class="contact-icon"
-                            aria-hidden="true"
-                        >
-                            ⏰
-                        </span>
-
-                        <span class="contact-item-text">
-                            <span class="contact-item-title">
-                                أوقات العمل
-                            </span>
-
-                            <span class="contact-item-value">
-                                يوميًا من 9 صباحًا إلى 10 مساءً
-                            </span>
-                        </span>
-                    </div>
-
-                </div>
-
-                <div class="direct-buttons">
-
-                    <a
-                        href="tel:+966500000000"
-                        class="direct-button phone-button"
-                    >
-                        <span aria-hidden="true">☎</span>
-                        اتصال مباشر
-                    </a>
-
-                    <a
-                        href="https://wa.me/966500000000"
-                        class="direct-button whatsapp-button"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <span aria-hidden="true">💬</span>
-                        واتساب
-                    </a>
-
-                </div>
-
-            </aside>
-
-            <section class="form-card">
-
-                <span class="section-label">
-                    أرسل رسالتك
-                </span>
-
-                <h2 class="section-title">
-                    كيف يمكننا مساعدتك؟
-                </h2>
-
-                <p class="section-description">
-                    املأ البيانات التالية مع التأكد من كتابة رقم
-                    جوال صحيح حتى نتمكن من التواصل معك.
-                </p>
-
-                <form
-                    id="contact-form"
-                    novalidate
-                >
-                    <div class="form-grid">
-
-                        <div class="form-group">
-                            <label
-                                for="full-name"
-                                class="form-label"
-                            >
-                                الاسم الكامل
-                                <span class="required-mark">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                id="full-name"
-                                name="fullName"
-                                class="form-control"
-                                minlength="2"
-                                maxlength="80"
-                                autocomplete="name"
-                                placeholder="اكتب اسمك الكامل"
-                                required
-                            >
-
-                            <span
-                                class="field-error"
-                                id="full-name-error"
-                            ></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label
-                                for="phone"
-                                class="form-label"
-                            >
-                                رقم الجوال
-                                <span class="required-mark">*</span>
-                            </label>
-
-                            <input
-                                type="tel"
-                                id="phone"
-                                name="phone"
-                                class="form-control"
-                                maxlength="20"
-                                autocomplete="tel"
-                                inputmode="tel"
-                                dir="ltr"
-                                placeholder="05xxxxxxxx"
-                                required
-                            >
-
-                            <span
-                                class="field-error"
-                                id="phone-error"
-                            ></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label
-                                for="email"
-                                class="form-label"
-                            >
-                                البريد الإلكتروني
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                class="form-control"
-                                maxlength="120"
-                                autocomplete="email"
-                                dir="ltr"
-                                placeholder="name@example.com"
-                            >
-
-                            <span
-                                class="field-error"
-                                id="email-error"
-                            ></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label
-                                for="subject"
-                                class="form-label"
-                            >
-                                موضوع الرسالة
-                                <span class="required-mark">*</span>
-                            </label>
-
-                            <select
-                                id="subject"
-                                name="subject"
-                                class="form-control"
-                                required
-                            >
-                                <option value="">
-                                    اختر موضوع الرسالة
-                                </option>
-
-                                <option value="طلب خدمة">
-                                    طلب خدمة
-                                </option>
-
-                                <option value="استفسار">
-                                    استفسار
-                                </option>
-
-                                <option value="طلب عرض سعر">
-                                    طلب عرض سعر
-                                </option>
-
-                                <option value="اقتراح أو ملاحظة">
-                                    اقتراح أو ملاحظة
-                                </option>
-
-                                <option value="أخرى">
-                                    أخرى
-                                </option>
-                            </select>
-
-                            <span
-                                class="field-error"
-                                id="subject-error"
-                            ></span>
-                        </div>
-
-                        <div class="form-group full-width">
-                            <label
-                                for="message"
-                                class="form-label"
-                            >
-                                تفاصيل الرسالة
-                                <span class="required-mark">*</span>
-                            </label>
-
-                            <textarea
-                                id="message"
-                                name="message"
-                                class="form-control"
-                                minlength="10"
-                                maxlength="1000"
-                                placeholder="اكتب تفاصيل طلبك أو استفسارك..."
-                                required
-                            ></textarea>
-
-                            <span
-                                class="field-error"
-                                id="message-error"
-                            ></span>
-                        </div>
-
-                        <div class="form-group full-width">
-
-                            <button
-                                type="submit"
-                                class="submit-button"
-                                id="submit-button"
-                            >
-                                إرسال الرسالة عبر واتساب
-                            </button>
-
-                            <div
-                                class="form-message"
-                                id="form-message"
-                                role="status"
-                                aria-live="polite"
-                            ></div>
-
-                        </div>
-
-                    </div>
-                </form>
-
-            </section>
-
-        </div>
-    </section>
-
-    <section class="map-section">
-        <div class="map-container">
-
-            <div class="map-heading">
-                <h2 class="map-title">
-                    موقعنا
-                </h2>
-
-                <p class="map-description">
-                    يمكنك تغيير الخريطة لاحقًا إلى موقع المتجر الفعلي.
-                </p>
-            </div>
-
-            <iframe
-                class="map-frame"
-                src="https://www.google.com/maps?q=Riyadh%20Saudi%20Arabia&output=embed"
-                title="موقع المنزل الراقي على الخريطة"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-            ></iframe>
-
-        </div>
-    </section>
-
-</main>
-
-<footer class="site-footer">
-    جميع الحقوق محفوظة ©
-    <span id="current-year"></span>
-    <strong>المنزل الراقي</strong>
-</footer>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNavigation">
+            <span class="menu-toggle-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+
+        <nav class="navigation" id="mainNavigation" aria-label="القائمة الرئيسية">
+            <ul class="navigation-list">
+                <li><a href="index.html" class="navigation-link">الرئيسية</a></li>
+                <li><a href="index.html#about" class="navigation-link">من نحن</a></li>
+                <li><a href="index.html#services" class="navigation-link">خدماتنا</a></li>
+                <li><a href="index.html#projects" class="navigation-link">أعمالنا</a></li>
+            </ul>
+            <a href="contact.html" class="contact-button">
+                <span aria-hidden="true">☎</span>
+                <span>اتصل بنا</span>
+            </a>
+        </nav>
+    </div>
+</header>
 
 <script>
     (() => {
         "use strict";
 
-        /**
-         * استدعاء الشريط العلوي من ملف header.html.
-         *
-         * هذه الطريقة تعمل سواء كان header.html يحتوي على:
-         * 1. عنصر header فقط.
-         * 2. صفحة HTML كاملة تحتوي على head وbody.
-         */
-        const loadHeader = async () => {
-            const headerContainer =
-                document.getElementById("header-container");
+        const menuToggle = document.getElementById("menuToggle");
+        const navigation = document.getElementById("mainNavigation");
 
-            if (!headerContainer) {
-                return;
-            }
+        if (!menuToggle || !navigation) return;
 
-            try {
-                const response = await fetch("./header.html", {
-                    method: "GET",
-                    cache: "no-cache",
-                    credentials: "same-origin"
-                });
-
-                if (!response.ok) {
-                    throw new Error(
-                        `تعذر تحميل header.html: ${response.status}`
-                    );
-                }
-
-                const headerFileContent = await response.text();
-
-                if (!headerFileContent.trim()) {
-                    throw new Error("ملف header.html فارغ.");
-                }
-
-                const parser = new DOMParser();
-
-                const headerDocument = parser.parseFromString(
-                    headerFileContent,
-                    "text/html"
-                );
-
-                /*
-                 * نقل تنسيقات CSS الموجودة في header.html إلى الصفحة.
-                 */
-                const headerStyles =
-                    headerDocument.querySelectorAll("style");
-
-                headerStyles.forEach((styleElement, index) => {
-                    const styleId = `imported-header-style-${index}`;
-
-                    if (document.getElementById(styleId)) {
-                        return;
-                    }
-
-                    const newStyle = document.createElement("style");
-
-                    newStyle.id = styleId;
-                    newStyle.textContent = styleElement.textContent;
-
-                    document.head.appendChild(newStyle);
-                });
-
-                /*
-                 * البحث عن عنصر header.
-                 * إذا لم يوجد، نستخدم محتوى body بالكامل.
-                 */
-                const headerElement =
-                    headerDocument.querySelector("header");
-
-                if (headerElement) {
-                    headerContainer.innerHTML =
-                        headerElement.outerHTML;
-                } else if (headerDocument.body.innerHTML.trim()) {
-                    headerContainer.innerHTML =
-                        headerDocument.body.innerHTML;
-                } else {
-                    headerContainer.innerHTML = headerFileContent;
-                }
-
-                /*
-                 * تشغيل أكواد JavaScript الموجودة في header.html،
-                 * لأن innerHTML لا يشغل عناصر script تلقائيًا.
-                 */
-                const headerScripts =
-                    headerDocument.querySelectorAll("script");
-
-                headerScripts.forEach((oldScript) => {
-                    const newScript = document.createElement("script");
-
-                    if (oldScript.src) {
-                        newScript.src = oldScript.src;
-                        newScript.async = false;
-                    } else {
-                        newScript.textContent = oldScript.textContent;
-                    }
-
-                    document.body.appendChild(newScript);
-                });
-
-                setActiveHeaderLink();
-            } catch (error) {
-                console.error("Header loading error:", error);
-
-                headerContainer.innerHTML = `
-                    <div class="header-error">
-                        <span>
-                            تعذر تحميل الشريط العلوي من
-                            <strong>header.html</strong>.
-                        </span>
-
-                        <a href="index.html">
-                            الرئيسية
-                        </a>
-                    </div>
-                `;
-            }
+        const closeMenu = () => {
+            navigation.classList.remove("active");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "فتح القائمة");
         };
 
-        /**
-         * تمييز رابط صفحة اتصل بنا داخل الشريط العلوي.
-         */
-        const setActiveHeaderLink = () => {
-            const headerLinks = document.querySelectorAll(
-                "#header-container a"
-            );
-
-            headerLinks.forEach((link) => {
-                const href = link.getAttribute("href");
-
-                if (
-                    href === "contact.html" ||
-                    href === "./contact.html"
-                ) {
-                    link.classList.add("active");
-                    link.setAttribute("aria-current", "page");
-                }
-            });
-        };
-
-        /**
-         * تنظيف النصوص المدخلة.
-         * إزالة الرموز التي قد تستخدم لإدخال وسوم HTML.
-         */
-        const cleanText = (value) => {
-            return String(value)
-                .replace(/[<>]/g, "")
-                .replace(/\s+/g, " ")
-                .trim();
-        };
-
-        const contactForm =
-            document.getElementById("contact-form");
-
-        const submitButton =
-            document.getElementById("submit-button");
-
-        const formMessage =
-            document.getElementById("form-message");
-
-        const fields = {
-            fullName: {
-                input: document.getElementById("full-name"),
-                error: document.getElementById(
-                    "full-name-error"
-                )
-            },
-
-            phone: {
-                input: document.getElementById("phone"),
-                error: document.getElementById("phone-error")
-            },
-
-            email: {
-                input: document.getElementById("email"),
-                error: document.getElementById("email-error")
-            },
-
-            subject: {
-                input: document.getElementById("subject"),
-                error: document.getElementById("subject-error")
-            },
-
-            message: {
-                input: document.getElementById("message"),
-                error: document.getElementById("message-error")
-            }
-        };
-
-        const showFieldError = (fieldName, message) => {
-            const field = fields[fieldName];
-
-            if (!field || !field.input || !field.error) {
-                return;
-            }
-
-            field.input.classList.toggle(
-                "invalid",
-                Boolean(message)
-            );
-
-            field.error.textContent = message;
-        };
-
-        const validateName = () => {
-            const value = cleanText(fields.fullName.input.value);
-
-            fields.fullName.input.value = value;
-
-            if (!value) {
-                showFieldError(
-                    "fullName",
-                    "يرجى كتابة الاسم الكامل."
-                );
-
-                return false;
-            }
-
-            if (value.length < 2) {
-                showFieldError(
-                    "fullName",
-                    "يجب ألا يقل الاسم عن حرفين."
-                );
-
-                return false;
-            }
-
-            showFieldError("fullName", "");
-
-            return true;
-        };
-
-        const validatePhone = () => {
-            const value = fields.phone.input.value
-                .replace(/[^\d+]/g, "")
-                .trim();
-
-            fields.phone.input.value = value;
-
-            const saudiPhonePattern =
-                /^(?:\+966|00966|966|0)?5\d{8}$/;
-
-            if (!value) {
-                showFieldError(
-                    "phone",
-                    "يرجى كتابة رقم الجوال."
-                );
-
-                return false;
-            }
-
-            if (!saudiPhonePattern.test(value)) {
-                showFieldError(
-                    "phone",
-                    "يرجى كتابة رقم جوال سعودي صحيح."
-                );
-
-                return false;
-            }
-
-            showFieldError("phone", "");
-
-            return true;
-        };
-
-        const validateEmail = () => {
-            const value = fields.email.input.value.trim();
-
-            fields.email.input.value = value;
-
-            if (!value) {
-                showFieldError("email", "");
-
-                return true;
-            }
-
-            const emailPattern =
-                /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-            if (!emailPattern.test(value)) {
-                showFieldError(
-                    "email",
-                    "يرجى كتابة بريد إلكتروني صحيح."
-                );
-
-                return false;
-            }
-
-            showFieldError("email", "");
-
-            return true;
-        };
-
-        const validateSubject = () => {
-            if (!fields.subject.input.value) {
-                showFieldError(
-                    "subject",
-                    "يرجى اختيار موضوع الرسالة."
-                );
-
-                return false;
-            }
-
-            showFieldError("subject", "");
-
-            return true;
-        };
-
-        const validateMessage = () => {
-            const value = cleanText(fields.message.input.value);
-
-            fields.message.input.value = value;
-
-            if (!value) {
-                showFieldError(
-                    "message",
-                    "يرجى كتابة تفاصيل الرسالة."
-                );
-
-                return false;
-            }
-
-            if (value.length < 10) {
-                showFieldError(
-                    "message",
-                    "يرجى كتابة تفاصيل أكثر عن طلبك."
-                );
-
-                return false;
-            }
-
-            showFieldError("message", "");
-
-            return true;
-        };
-
-        fields.fullName.input.addEventListener(
-            "blur",
-            validateName
-        );
-
-        fields.phone.input.addEventListener(
-            "blur",
-            validatePhone
-        );
-
-        fields.email.input.addEventListener(
-            "blur",
-            validateEmail
-        );
-
-        fields.subject.input.addEventListener(
-            "change",
-            validateSubject
-        );
-
-        fields.message.input.addEventListener(
-            "blur",
-            validateMessage
-        );
-
-        contactForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            formMessage.className = "form-message";
-            formMessage.textContent = "";
-
-            const validationResults = [
-                validateName(),
-                validatePhone(),
-                validateEmail(),
-                validateSubject(),
-                validateMessage()
-            ];
-
-            const isFormValid =
-                validationResults.every(Boolean);
-
-            if (!isFormValid) {
-                formMessage.className =
-                    "form-message error";
-
-                formMessage.textContent =
-                    "يرجى مراجعة البيانات المطلوبة.";
-
-                const firstInvalidInput =
-                    contactForm.querySelector(".invalid");
-
-                firstInvalidInput?.focus();
-
-                return;
-            }
-
-            submitButton.disabled = true;
-            submitButton.textContent =
-                "جارٍ تجهيز الرسالة...";
-
-            try {
-                /*
-                 * غيّر هذا الرقم إلى رقم واتساب الخاص بك.
-                 * يكتب من دون علامة +.
-                 */
-                const whatsappNumber = "966500000000";
-
-                const name =
-                    fields.fullName.input.value;
-
-                const phone =
-                    fields.phone.input.value;
-
-                const email =
-                    fields.email.input.value ||
-                    "غير مضاف";
-
-                const subject =
-                    fields.subject.input.value;
-
-                const message =
-                    fields.message.input.value;
-
-                const whatsappMessage = [
-                    "مرحبًا، لدي طلب من موقع المنزل الراقي.",
-                    "",
-                    `الاسم: ${name}`,
-                    `رقم الجوال: ${phone}`,
-                    `البريد الإلكتروني: ${email}`,
-                    `الموضوع: ${subject}`,
-                    `الرسالة: ${message}`
-                ].join("\n");
-
-                const whatsappUrl =
-                    `https://wa.me/${whatsappNumber}` +
-                    `?text=${encodeURIComponent(whatsappMessage)}`;
-
-                formMessage.className =
-                    "form-message success";
-
-                formMessage.textContent =
-                    "تم التحقق من البيانات، وسيتم فتح واتساب.";
-
-                const whatsappWindow = window.open(
-                    whatsappUrl,
-                    "_blank",
-                    "noopener,noreferrer"
-                );
-
-                if (!whatsappWindow) {
-                    window.location.href = whatsappUrl;
-                }
-            } catch (error) {
-                console.error(
-                    "Contact form error:",
-                    error
-                );
-
-                formMessage.className =
-                    "form-message error";
-
-                formMessage.textContent =
-                    "حدث خطأ أثناء تجهيز الرسالة.";
-            } finally {
-                submitButton.disabled = false;
-
-                submitButton.textContent =
-                    "إرسال الرسالة عبر واتساب";
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navigation.classList.toggle("active");
+            menuToggle.classList.toggle("active", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+        });
+
+        navigation.addEventListener("click", (event) => {
+            if (event.target.closest("a") && window.innerWidth <= 900) closeMenu();
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!event.target.closest(".site-header") && navigation.classList.contains("active")) closeMenu();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && navigation.classList.contains("active")) {
+                closeMenu();
+                menuToggle.focus();
             }
         });
 
-        const currentYear =
-            document.getElementById("current-year");
-
-        if (currentYear) {
-            currentYear.textContent =
-                new Date().getFullYear();
-        }
-
-        loadHeader();
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 900) closeMenu();
+        });
     })();
 </script>
-
-</body>
-</html>
