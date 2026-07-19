@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="المنزل الراقي، متجر متخصص في الأثاث والديكور والمنتجات المنزلية."
+    >
+
+    <title>المنزل الراقي | منتجات منزلية أنيقة</title>
+
+    <!-- الخط العربي -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <style>
+        :root {
+            --wood-dark: #24150f;
+            --wood-medium: #563421;
+            --wood-light: #9b6947;
+            --beige: #ead7bd;
+            --beige-light: #f7eee2;
+            --cream: #fffaf4;
+            --gold: #d4a261;
+            --gold-light: #f0cd99;
+            --text-dark: #2c201a;
+            --text-muted: #75675e;
+            --white: #ffffff;
+            --danger: #a64242;
+            --shadow: 0 18px 45px rgba(70, 42, 25, 0.13);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            color: var(--text-dark);
+            background:
+                linear-gradient(
+                    180deg,
+                    #fffaf4 0%,
+                    #f7eee2 48%,
+                    #ead7bd 100%
+                );
+            font-family: "Tajawal", sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        img,
+        video {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page-container {
+            width: min(1180px, calc(100% - 32px));
+            margin-inline: auto;
+        }
+
+        .component-loading,
+        .component-error {
+            width: min(1180px, calc(100% - 32px));
+            margin: 14px auto;
+            padding: 14px 18px;
+            border-radius: 13px;
+            text-align: center;
+        }
+
+        .component-loading {
+            color: #68462f;
+            background: #f5e6d2;
+        }
+
+        .component-error {
+            color: #7d2929;
+            background: #ffe6e6;
+            border: 1px solid #edb4b4;
+        }
+
+        /* =========================================
+           البنر الرئيسي
+        ========================================= */
+
+        .hero-section {
+            position: relative;
+            min-height: 720px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            isolation: isolate;
+            color: #ffffff;
+            background:
+                radial-gradient(
+                    circle at 15% 28%,
+                    rgba(212, 162, 97, 0.17),
+                    transparent 32%
+                ),
+                linear-gradient(
+                    120deg,
+                    #17100d 0%,
+                    #3e261a 48%,
+                    #211611 100%
+                );
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.06;
+            background-image:
+                repeating-linear-gradient(
+                    14deg,
+                    transparent 0,
+                    transparent 22px,
+                    rgba(255, 255, 255, 0.25) 23px,
+                    transparent 24px
+                );
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            width: 440px;
+            height: 440px;
+            left: -160px;
+            bottom: -190px;
+            z-index: -1;
+            border-radius: 50%;
+            background: rgba(239, 208, 164, 0.08);
+            box-shadow: 0 0 100px rgba(212, 162, 97, 0.1);
+        }
+
+        .hero-content {
+            width: min(1180px, calc(100% - 32px));
+            padding: 72px 0;
+        }
+
+        /*
+         * الصفحة RTL؛ أول عمود يظهر في اليمين،
+         * والعمود الثاني يظهر في اليسار.
+         */
+        .hero-layout {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1.08fr)
+                minmax(310px, 0.72fr);
+            align-items: center;
+            gap: clamp(42px, 7vw, 90px);
+        }
+
+        .hero-text {
+            max-width: 680px;
+        }
+
+        .hero-badge {
+            width: fit-content;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            color: #f6d5a9;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(239, 201, 151, 0.25);
+            font-size: 0.88rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .hero-title span {
+            display: block;
+            color: #e7bc83;
+        }
+
+        .hero-description {
+            max-width: 610px;
+            margin: 25px 0 0;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: clamp(1rem, 2vw, 1.16rem);
+            line-height: 2;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 34px;
+        }
+
+        .primary-button,
+        .secondary-button {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 23px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background-color 0.25s ease;
+        }
+
+        .primary-button {
+            color: #382217;
+            background:
+                linear-gradient(
+                    145deg,
+                    #f0ce9e,
+                    #c98d4f
+                );
+            box-shadow:
+                0 14px 30px rgba(201, 141, 79, 0.23);
+        }
+
+        .secondary-button {
+            color: #fffaf4;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .primary-button:hover,
+        .secondary-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 44px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.77);
+            font-size: 0.9rem;
+        }
+
+        .hero-feature i {
+            color: #e5b879;
+        }
+
+        /* =========================================
+           الفيديو الطولي
+        ========================================= */
+
+        .hero-video-column {
+            position: relative;
+            display: flex;
+            justify-content: flex-start;
+            direction: ltr;
+        }
+
+        .hero-video-frame {
+            position: relative;
+            width: min(100%, 370px);
+            aspect-ratio: 9 / 15;
+            padding: 9px;
+            border-radius: 34px;
+            background:
+                linear-gradient(
+                    145deg,
+                    #f0cd99 0%,
+                    #8b5836 28%,
+                    #d9aa68 55%,
+                    #4a2c1d 100%
+                );
+            box-shadow:
+                0 35px 80px rgba(0, 0, 0, 0.42),
+                0 0 0 1px rgba(255, 232, 197, 0.3),
+                0 0 42px rgba(217, 170, 104, 0.15);
+            transform: rotate(-1deg);
+        }
+
+        .hero-video-frame::before {
+            content: "";
+            position: absolute;
+            inset: -16px;
+            z-index: -1;
+            border-radius: 43px;
+            border: 1px solid rgba(217, 170, 104, 0.22);
+        }
+
+        .hero-video-frame::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            width: 95px;
+            height: 24px;
+            pointer-events: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.24);
+            filter: blur(13px);
+            transform: rotate(-18deg);
+        }
+
+        .hero-video-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 26px;
+            background: #140d09;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            background: #140d09;
+        }
+
+        .hero-video-shade {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(18, 11, 8, 0.04),
+                    transparent 55%,
+                    rgba(18, 11, 8, 0.48)
+                );
+        }
+
+        .hero-video-label {
+            position: absolute;
+            left: 50%;
+            bottom: 20px;
+            z-index: 2;
+            width: max-content;
+            max-width: calc(100% - 32px);
+            padding: 9px 15px;
+            border-radius: 999px;
+            color: #fff8ed;
+            background: rgba(33, 20, 14, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 0.82rem;
+            font-weight: 700;
+            transform: translateX(-50%);
+        }
+
+        .hero-video-control {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            z-index: 3;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            cursor: pointer;
+            color: #fffaf4;
+            background: rgba(28, 17, 12, 0.68);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition:
+                transform 0.25s ease,
+                background-color 0.25s ease;
+        }
+
+        .hero-video-control:hover {
+            transform: scale(1.06);
+            background: rgba(124, 79, 48, 0.85);
+        }
+
+        .hero-video-decoration {
+            position: absolute;
+            right: -26px;
+            bottom: 55px;
+            z-index: -1;
+            width: 84px;
+            height: 84px;
+            border-radius: 24px;
+            border: 1px solid rgba(217, 170, 104, 0.32);
+            transform: rotate(14deg);
+        }
+
+        /* =========================================
+           الأقسام العامة
+        ========================================= */
+
+        .section {
+            padding: 95px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .section-label {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #956039;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .section-title {
+            margin: 0;
+            color: #352319;
+            font-size: clamp(1.8rem, 4vw, 2.65rem);
+            font-weight: 800;
+        }
+
+        .section-description {
+            margin: 15px auto 0;
+            color: var(--text-muted);
+            line-height: 1.9;
+        }
+
+        /* =========================================
+           الأقسام
+        ========================================= */
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 19px;
+        }
+
+        .category-card {
+            position: relative;
+            min-height: 285px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            padding: 25px;
+            border-radius: 24px;
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            isolation: isolate;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .category-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(20, 13, 9, 0.03),
+                    rgba(31, 19, 12, 0.9)
+                );
+        }
+
+        .category-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                var(--category-image)
+                center / cover no-repeat;
+            transition: transform 0.45s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 25px 55px rgba(70, 42, 25, 0.2);
+        }
+
+        .category-card:hover::after {
+            transform: scale(1.08);
+        }
+
+        .category-card h3 {
+            margin: 0 0 7px;
+            font-size: 1.3rem;
+        }
+
+        .category-card p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.85rem;
+        }
+
+        /* =========================================
+           المنتجات
+        ========================================= */
+
+        .products-section {
+            background: rgba(255, 255, 255, 0.46);
+            border-block:
+                1px solid rgba(118, 77, 47, 0.09);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            background: rgba(255, 253, 249, 0.94);
+            border: 1px solid rgba(107, 70, 44, 0.1);
+            box-shadow:
+                0 15px 38px rgba(73, 43, 25, 0.09);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow:
+                0 23px 48px rgba(73, 43, 25, 0.15);
+        }
+
+        .product-image-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            background: #eadcca;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.06);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            padding: 7px 11px;
+            border-radius: 999px;
+            color: #ffffff;
+            background: rgba(56, 34, 23, 0.88);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .favorite-button {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #4a3021;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 17px;
+            transition:
+                color 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .favorite-button:hover {
+            transform: scale(1.08);
+        }
+
+        .favorite-button.is-favorite {
+            color: #b23b3b;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: #a06a42;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-title {
+            margin: 8px 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #d89d45;
+            font-size: 0.78rem;
+        }
+
+        .product-rating span {
+            margin-right: 4px;
+            color: #8b7b70;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .product-price {
+            color: #3c271b;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .product-price small {
+            font-size: 0.75rem;
+        }
+
+        .add-to-cart-button {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 13px;
+            cursor: pointer;
+            color: #fffaf3;
+            background:
+                linear-gradient(
+                    145deg,
+                    #795038,
+                    #3f281b
+                );
+            transition:
+                transform 0.25s ease,
+                filter 0.25s ease;
+        }
+
+        .add-to-cart-button:hover {
+            filter: brightness(1.13);
+            transform: scale(1.05);
+        }
+
+        /* =========================================
+           العرض
+        ========================================= */
+
+        .offer-section {
+            padding: 55px 0 95px;
+        }
+
+        .offer-box {
+            position: relative;
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: clamp(35px, 7vw, 75px);
+            border-radius: 30px;
+            color: #ffffff;
+            background:
+                linear-gradient(
+                    100deg,
+                    rgba(25, 16, 12, 0.96),
+                    rgba(73, 43, 27, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1615529162924-f8605388461d?auto=format&fit=crop&w=1600&q=85")
+                center / cover no-repeat;
+            box-shadow:
+                0 25px 60px rgba(62, 36, 22, 0.2);
+        }
+
+        .offer-content {
+            max-width: 570px;
+        }
+
+        .offer-label {
+            display: inline-flex;
+            margin-bottom: 17px;
+            padding: 8px 13px;
+            border-radius: 99px;
+            color: #f5d5aa;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .offer-title {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.3;
+        }
+
+        .offer-description {
+            margin: 17px 0 27px;
+            color: rgba(255, 255, 255, 0.73);
+            line-height: 1.9;
+        }
+
+        /* =========================================
+           من نحن
+        ========================================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            min-height: 500px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-experience {
+            position: absolute;
+            left: -25px;
+            bottom: 35px;
+            width: 145px;
+            padding: 20px;
+            border-radius: 20px;
+            color: #fffaf3;
+            background:
+                linear-gradient(
+                    145deg,
+                    #6e472e,
+                    #332017
+                );
+            box-shadow:
+                0 15px 35px rgba(40, 24, 15, 0.28);
+            text-align: center;
+        }
+
+        .about-experience strong {
+            display: block;
+            color: #e9be83;
+            font-size: 2.2rem;
+        }
+
+        .about-experience span {
+            font-size: 0.82rem;
+        }
+
+        .about-content .section-title {
+            margin-bottom: 20px;
+        }
+
+        .about-content > p {
+            color: var(--text-muted);
+            line-height: 2;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.64);
+            border: 1px solid rgba(87, 54, 33, 0.08);
+        }
+
+        .about-feature-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            color: #fffaf3;
+            background:
+                linear-gradient(
+                    145deg,
+                    #8b5d3e,
+                    #503322
+                );
+        }
+
+        .about-feature span {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* =========================================
+           رسالة التنبيه
+        ========================================= */
+
+        .toast-message {
+            position: fixed;
+            right: 50%;
+            bottom: 25px;
+            z-index: 2000;
+            max-width: calc(100% - 30px);
+            padding: 13px 20px;
+            border-radius: 13px;
+            color: #fffaf3;
+            background: #392319;
+            box-shadow:
+                0 14px 35px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(50%, 15px);
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .toast-message.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(50%, 0);
+        }
+
+        /* =========================================
+           نافذة البحث
+        ========================================= */
+
+        .search-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1800;
+            display: grid;
+            place-items: start center;
+            padding: 120px 18px 20px;
+            background: rgba(25, 16, 12, 0.76);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease;
+        }
+
+        .search-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-dialog {
+            width: min(680px, 100%);
+            padding: 22px;
+            border-radius: 22px;
+            background: #fffaf3;
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-dialog-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .search-dialog-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .close-search-button {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 11px;
+            cursor: pointer;
+            color: #523523;
+            background: #f0dfca;
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 15px;
+            border-radius: 14px;
+            background: #f4e8d8;
+            border: 1px solid #e5cfb4;
+        }
+
+        .search-input-wrapper i {
+            color: #7b5134;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 52px;
+            border: 0;
+            outline: 0;
+            color: #332119;
+            background: transparent;
+        }
+
+        /* =========================================
+           التصميم المتجاوب
+        ========================================= */
+
+        @media (max-width: 1000px) {
+            .categories-grid,
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-section {
+                min-height: auto;
+            }
+
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 55px;
+            }
+
+            .hero-text {
+                max-width: 760px;
+            }
+
+            .hero-video-column {
+                justify-content: center;
+            }
+
+            .hero-video-frame {
+                width: min(100%, 360px);
+                transform: none;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 400px;
+            }
+
+            .about-experience {
+                left: 18px;
+            }
+        }
+
+        @media (max-width: 570px) {
+            .page-container,
+            .hero-content {
+                width: min(100% - 24px, 1180px);
+            }
+
+            .hero-content {
+                padding: 55px 0 70px;
+            }
+
+            .hero-title {
+                font-size: 2.55rem;
+            }
+
+            .hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .primary-button,
+            .secondary-button {
+                width: 100%;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .hero-video-frame {
+                width: min(88vw, 330px);
+                border-radius: 30px;
+            }
+
+            .hero-video-inner {
+                border-radius: 23px;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .categories-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                min-height: 250px;
+            }
+
+            .product-image-container {
+                height: 290px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-box {
+                min-height: 420px;
+                padding: 30px 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- تحميل الشريط العلوي -->
+    <div id="headerPlaceholder">
+        <div class="component-loading">
+            جاري تحميل الشريط العلوي...
+        </div>
+    </div>
+
+    <main>
+        <!-- ======================================
+             البنر الرئيسي
+        ======================================= -->
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <div class="hero-layout">
+
+                    <!-- النص على اليمين -->
+                    <div class="hero-text">
+                        <span class="hero-badge">
+                            <i
+                                class="fa-solid fa-sparkles"
+                                aria-hidden="true"
+                            ></i>
+
+                            اختيارات راقية لمنزل أكثر جمالًا
+                        </span>
+
+                        <h1 class="hero-title">
+                            كل ما يحتاجه منزلك
+
+                            <span>
+                                بأناقة استثنائية
+                            </span>
+                        </h1>
+
+                        <p class="hero-description">
+                            اكتشف تشكيلتنا المختارة من الأثاث
+                            والديكور والإضاءة والأدوات المنزلية،
+                            واجعل كل زاوية في منزلك تعبّر عن ذوقك
+                            وتمنحك راحة تدوم.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a
+                                class="primary-button"
+                                href="#products"
+                            >
+                                تسوق الآن
+
+                                <i
+                                    class="fa-solid fa-arrow-left"
+                                    aria-hidden="true"
+                                ></i>
+                            </a>
+
+                            <a
+                                class="secondary-button"
+                                href="#categories"
+                            >
+                                استكشف الأقسام
+                            </a>
+                        </div>
+
+                        <div class="hero-features">
+                            <div class="hero-feature">
+                                <i
+                                    class="fa-solid fa-truck-fast"
+                                    aria-hidden="true"
+                                ></i>
+
+                                <span>توصيل سريع وآمن</span>
+                            </div>
+
+                            <div class="hero-feature">
+                                <i
+                                    class="fa-solid fa-shield-halved"
+                                    aria-hidden="true"
+                                ></i>
+
+                                <span>دفع إلكتروني موثوق</span>
+                            </div>
+
+                            <div class="hero-feature">
+                                <i
+                                    class="fa-solid fa-rotate-left"
+                                    aria-hidden="true"
+                                ></i>
+
+                                <span>استبدال سهل</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الفيديو الطولي على اليسار -->
+                    <div class="hero-video-column">
+                        <div class="hero-video-frame">
+                            <div class="hero-video-inner">
+                                <video
+                                    class="hero-video"
+                                    id="heroVideo"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="metadata"
+                                    aria-label="عرض مرئي لمنتجات المنزل الراقي"
+                                >
+                                    <source
+                                        src="media/tttttt.mp4"
+                                        type="video/mp4"
+                                    >
+
+                                    متصفحك لا يدعم تشغيل الفيديو.
+                                </video>
+
+                                <div
+                                    class="hero-video-shade"
+                                    aria-hidden="true"
+                                ></div>
+
+                                <span class="hero-video-label">
+                                    أناقة تبدأ من منزلك
+                                </span>
+
+                                <button
+                                    class="hero-video-control"
+                                    id="heroVideoControl"
+                                    type="button"
+                                    aria-label="إيقاف الفيديو"
+                                    title="تشغيل أو إيقاف الفيديو"
+                                >
+                                    <i
+                                        class="fa-solid fa-pause"
+                                        aria-hidden="true"
+                                    ></i>
+                                </button>
+                            </div>
+
+                            <span
+                                class="hero-video-decoration"
+                                aria-hidden="true"
+                            ></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================
+             الأقسام
+        ======================================= -->
+        <section class="section" id="categories">
+            <div class="page-container">
+                <div class="section-heading">
+                    <span class="section-label">
+                        تسوّق حسب القسم
+                    </span>
+
+                    <h2 class="section-title">
+                        تفاصيل تكمّل جمال منزلك
+                    </h2>
+
+                    <p class="section-description">
+                        اختر ما يناسب ذوقك من أقسامنا المتنوعة
+                        والمختارة لتوفير الراحة والأناقة في كل مساحة.
+                    </p>
+                </div>
+
+                <div class="categories-grid">
+                    <a
+                        class="category-card"
+                        href="#products"
+                        style="--category-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80');"
+                    >
+                        <div>
+                            <h3>الأثاث</h3>
+                            <p>
+                                تصاميم تجمع بين الراحة والجمال
+                            </p>
+                        </div>
+                    </a>
+
+                    <a
+                        class="category-card"
+                        href="#products"
+                        style="--category-image: url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=80');"
+                    >
+                        <div>
+                            <h3>الديكور</h3>
+                            <p>
+                                لمسات صغيرة تصنع فرقًا كبيرًا
+                            </p>
+                        </div>
+                    </a>
+
+                    <a
+                        class="category-card"
+                        href="#products"
+                        style="--category-image: url('https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=900&q=80');"
+                    >
+                        <div>
+                            <h3>الإضاءة</h3>
+                            <p>
+                                أجواء دافئة ومريحة لكل غرفة
+                            </p>
+                        </div>
+                    </a>
+
+                    <a
+                        class="category-card"
+                        href="#products"
+                        style="--category-image: url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80');"
+                    >
+                        <div>
+                            <h3>أدوات المطبخ</h3>
+                            <p>
+                                جودة وأناقة للاستخدام اليومي
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================
+             المنتجات
+        ======================================= -->
+        <section
+            class="section products-section"
+            id="products"
+        >
+            <div class="page-container">
+                <div class="section-heading">
+                    <span class="section-label">
+                        منتجات مختارة
+                    </span>
+
+                    <h2 class="section-title">
+                        الأكثر طلبًا
+                    </h2>
+
+                    <p class="section-description">
+                        منتجات تجمع بين التصميم الراقي والجودة
+                        العالية لتناسب مختلف أنماط المنازل.
+                    </p>
+                </div>
+
+                <div class="products-grid">
+                    <!-- المنتج الأول -->
+                    <article class="product-card">
+                        <div class="product-image-container">
+                            <img
+                                class="product-image"
+                                src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80"
+                                alt="كرسي خشبي فاخر"
+                                loading="lazy"
+                            >
+
+                            <span class="product-badge">
+                                جديد
+                            </span>
+
+                            <button
+                                class="favorite-button"
+                                type="button"
+                                aria-label="إضافة إلى المفضلة"
+                            >
+                                <i
+                                    class="fa-regular fa-heart"
+                                    aria-hidden="true"
+                                ></i>
+                            </button>
+                        </div>
+
+                        <div class="product-content">
+                            <span class="product-category">
+                                الأثاث
+                            </span>
+
+                            <h3 class="product-title">
+                                كرسي خشبي بتصميم عصري
+                            </h3>
+
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+
+                                <span>4.8</span>
+                            </div>
+
+                            <div class="product-bottom">
+                                <span class="product-price">
+                                    549
+                                    <small>ر.س</small>
+                                </span>
+
+                                <button
+                                    class="add-to-cart-button"
+                                    type="button"
+                                    data-product="كرسي خشبي بتصميم عصري"
+                                    aria-label="إضافة الكرسي إلى السلة"
+                                >
+                                    <i
+                                        class="fa-solid fa-plus"
+                                        aria-hidden="true"
+                                    ></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- المنتج الثاني -->
+                    <article class="product-card">
+                        <div class="product-image-container">
+                            <img
+                                class="product-image"
+                                src="https://images.unsplash.com/photo-1549497538-303791108f95?auto=format&fit=crop&w=800&q=80"
+                                alt="مصباح أرضي أنيق"
+                                loading="lazy"
+                            >
+
+                            <span class="product-badge">
+                                الأكثر مبيعًا
+                            </span>
+
+                            <button
+                                class="favorite-button"
+                                type="button"
+                                aria-label="إضافة إلى المفضلة"
+                            >
+                                <i
+                                    class="fa-regular fa-heart"
+                                    aria-hidden="true"
+                                ></i>
+                            </button>
+                        </div>
+
+                        <div class="product-content">
+                            <span class="product-category">
+                                الإضاءة
+                            </span>
+
+                            <h3 class="product-title">
+                                مصباح أرضي بإضاءة دافئة
+                            </h3>
+
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star"></i>
+
+                                <span>4.3</span>
+                            </div>
+
+                            <div class="product-bottom">
+                                <span class="product-price">
+                                    289
+                                    <small>ر.س</small>
+                                </span>
+
+                                <button
+                                    class="add-to-cart-button"
+                                    type="button"
+                                    data-product="مصباح أرضي بإضاءة دافئة"
+                                    aria-label="إضافة المصباح إلى السلة"
+                                >
+                                    <i
+                                        class="fa-solid fa-plus"
+                                        aria-hidden="true"
+                                    ></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- المنتج الثالث -->
+                    <article class="product-card">
+                        <div class="product-image-container">
+                            <img
+                                class="product-image"
+                                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                                alt="طاولة جانبية خشبية"
+                                loading="lazy"
+                            >
+
+                            <span class="product-badge">
+                                خصم 15%
+                            </span>
+
+                            <button
+                                class="favorite-button"
+                                type="button"
+                                aria-label="إضافة إلى المفضلة"
+                            >
+                                <i
+                                    class="fa-regular fa-heart"
+                                    aria-hidden="true"
+                                ></i>
+                            </button>
+                        </div>
+
+                        <div class="product-content">
+                            <span class="product-category">
+                                الأثاث
+                            </span>
+
+                            <h3 class="product-title">
+                                طاولة جانبية من الخشب الطبيعي
+                            </h3>
+
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+
+                                <span>5.0</span>
+                            </div>
+
+                            <div class="product-bottom">
+                                <span class="product-price">
+                                    399
+                                    <small>ر.س</small>
+                                </span>
+
+                                <button
+                                    class="add-to-cart-button"
+                                    type="button"
+                                    data-product="طاولة جانبية من الخشب الطبيعي"
+                                    aria-label="إضافة الطاولة إلى السلة"
+                                >
+                                    <i
+                                        class="fa-solid fa-plus"
+                                        aria-hidden="true"
+                                    ></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- المنتج الرابع -->
+                    <article class="product-card">
+                        <div class="product-image-container">
+                            <img
+                                class="product-image"
+                                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
+                                alt="مزهرية ديكور"
+                                loading="lazy"
+                            >
+
+                            <span class="product-badge">
+                                مميز
+                            </span>
+
+                            <button
+                                class="favorite-button"
+                                type="button"
+                                aria-label="إضافة إلى المفضلة"
+                            >
+                                <i
+                                    class="fa-regular fa-heart"
+                                    aria-hidden="true"
+                                ></i>
+                            </button>
+                        </div>
+
+                        <div class="product-content">
+                            <span class="product-category">
+                                الديكور
+                            </span>
+
+                            <h3 class="product-title">
+                                مزهرية فخارية بملمس طبيعي
+                            </h3>
+
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+
+                                <span>4.7</span>
+                            </div>
+
+                            <div class="product-bottom">
+                                <span class="product-price">
+                                    169
+                                    <small>ر.س</small>
+                                </span>
+
+                                <button
+                                    class="add-to-cart-button"
+                                    type="button"
+                                    data-product="مزهرية فخارية بملمس طبيعي"
+                                    aria-label="إضافة المزهرية إلى السلة"
+                                >
+                                    <i
+                                        class="fa-solid fa-plus"
+                                        aria-hidden="true"
+                                    ></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================
+             العروض
+        ======================================= -->
+        <section class="offer-section" id="offers">
+            <div class="page-container">
+                <div class="offer-box">
+                    <div class="offer-content">
+                        <span class="offer-label">
+                            عرض لفترة محدودة
+                        </span>
+
+                        <h2 class="offer-title">
+                            خصم يصل إلى 30٪ على مختارات الديكور
+                        </h2>
+
+                        <p class="offer-description">
+                            جدّد تفاصيل منزلك بقطع ديكور منتقاة
+                            تضيف الدفء والأناقة إلى مساحاتك.
+                        </p>
+
+                        <a
+                            class="primary-button"
+                            href="#products"
+                        >
+                            اكتشف العرض
+
+                            <i
+                                class="fa-solid fa-arrow-left"
+                                aria-hidden="true"
+                            ></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================
+             من نحن
+        ======================================= -->
+        <section class="section" id="about">
+            <div class="page-container">
+                <div class="about-grid">
+                    <div class="about-image-wrapper">
+                        <img
+                            class="about-image"
+                            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                            alt="غرفة معيشة بتصميم راقٍ"
+                            loading="lazy"
+                        >
+
+                        <div class="about-experience">
+                            <strong>10+</strong>
+
+                            <span>
+                                سنوات من الخبرة والجودة
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <span class="section-label">
+                            عن المنزل الراقي
+                        </span>
+
+                        <h2 class="section-title">
+                            نختار لك منتجات تصنع فرقًا حقيقيًا
+                        </h2>
+
+                        <p>
+                            نؤمن بأن المنزل ليس مجرد مكان، بل مساحة
+                            تعكس شخصيتك وتحتضن أجمل لحظاتك. لذلك
+                            نختار منتجاتنا بعناية، مع الاهتمام بجودة
+                            المواد وجمال التصميم وسهولة الاستخدام.
+                        </p>
+
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <span class="about-feature-icon">
+                                    <i
+                                        class="fa-solid fa-gem"
+                                        aria-hidden="true"
+                                    ></i>
+                                </span>
+
+                                <span>
+                                    جودة مختارة بعناية
+                                </span>
+                            </div>
+
+                            <div class="about-feature">
+                                <span class="about-feature-icon">
+                                    <i
+                                        class="fa-solid fa-wand-magic-sparkles"
+                                        aria-hidden="true"
+                                    ></i>
+                                </span>
+
+                                <span>
+                                    تصاميم عصرية وأنيقة
+                                </span>
+                            </div>
+
+                            <div class="about-feature">
+                                <span class="about-feature-icon">
+                                    <i
+                                        class="fa-solid fa-headset"
+                                        aria-hidden="true"
+                                    ></i>
+                                </span>
+
+                                <span>
+                                    خدمة عملاء مميزة
+                                </span>
+                            </div>
+
+                            <div class="about-feature">
+                                <span class="about-feature-icon">
+                                    <i
+                                        class="fa-solid fa-box-open"
+                                        aria-hidden="true"
+                                    ></i>
+                                </span>
+
+                                <span>
+                                    تغليف وتوصيل آمن
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تحميل الشريط السفلي -->
+    <div id="footerPlaceholder">
+        <div class="component-loading">
+            جاري تحميل الشريط السفلي...
+        </div>
+    </div>
+
+    <!-- نافذة البحث -->
+    <div
+        class="search-overlay"
+        id="searchOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="searchDialogTitle"
+    >
+        <div class="search-dialog">
+            <div class="search-dialog-header">
+                <h2 id="searchDialogTitle">
+                    البحث في المنتجات
+                </h2>
+
+                <button
+                    class="close-search-button"
+                    id="closeSearchButton"
+                    type="button"
+                    aria-label="إغلاق البحث"
+                >
+                    <i
+                        class="fa-solid fa-xmark"
+                        aria-hidden="true"
+                    ></i>
+                </button>
+            </div>
+
+            <label class="search-input-wrapper">
+                <i
+                    class="fa-solid fa-magnifying-glass"
+                    aria-hidden="true"
+                ></i>
+
+                <input
+                    class="search-input"
+                    id="productSearchInput"
+                    type="search"
+                    maxlength="80"
+                    placeholder="اكتب اسم المنتج..."
+                    autocomplete="off"
+                >
+            </label>
+        </div>
+    </div>
+
+    <!-- رسالة العمليات -->
+    <div
+        class="toast-message"
+        id="toastMessage"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <script>
+        "use strict";
+
+        /**
+         * تحويل النص إلى قيمة آمنة قبل عرضه داخل HTML.
+         */
+        function escapeHtml(value) {
+            return String(value).replace(
+                /[&<>"']/g,
+                (character) => {
+                    const entities = {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#039;"
+                    };
+
+                    return entities[character];
+                }
+            );
+        }
+
+        /**
+         * تحميل header.html أو footer.html داخل الصفحة.
+         */
+        async function loadComponent(elementId, filePath) {
+            const placeholder =
+                document.getElementById(elementId);
+
+            if (!placeholder) {
+                console.error(
+                    `العنصر غير موجود: ${elementId}`
+                );
+
+                return false;
+            }
+
+            try {
+                const response = await fetch(filePath, {
+                    method: "GET",
+                    cache: "no-cache",
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "text/html"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status}: تعذر تحميل ${filePath}`
+                    );
+                }
+
+                const htmlContent = await response.text();
+
+                if (!htmlContent.trim()) {
+                    throw new Error(
+                        `الملف ${filePath} فارغ.`
+                    );
+                }
+
+                const template =
+                    document.createElement("template");
+
+                template.innerHTML = htmlContent;
+
+                /*
+                 * السكربت المضاف بواسطة innerHTML لا يعمل تلقائيًا،
+                 * لذلك نحذفه ثم نعيد إنشاؤه بعد إدخال القالب.
+                 */
+                const scripts = Array.from(
+                    template.content.querySelectorAll("script")
+                );
+
+                scripts.forEach((script) => {
+                    script.remove();
+                });
+
+                placeholder.replaceChildren(
+                    template.content.cloneNode(true)
+                );
+
+                scripts.forEach((oldScript) => {
+                    const newScript =
+                        document.createElement("script");
+
+                    Array.from(oldScript.attributes).forEach(
+                        (attribute) => {
+                            newScript.setAttribute(
+                                attribute.name,
+                                attribute.value
+                            );
+                        }
+                    );
+
+                    newScript.textContent =
+                        oldScript.textContent;
+
+                    placeholder.appendChild(newScript);
+                });
+
+                return true;
+            } catch (error) {
+                console.error(
+                    "خطأ في تحميل القالب:",
+                    error
+                );
+
+                placeholder.innerHTML = `
+                    <div class="component-error" role="alert">
+                        تعذر تحميل القالب
+                        <strong>
+                            ${escapeHtml(filePath)}
+                        </strong>.
+                        تأكد من تشغيل الموقع عبر خادم محلي.
+                    </div>
+                `;
+
+                return false;
+            }
+        }
+
+        /**
+         * إظهار رسالة مؤقتة أسفل الصفحة.
+         */
+        function showToast(message) {
+            const toast =
+                document.getElementById("toastMessage");
+
+            if (!toast) {
+                return;
+            }
+
+            toast.textContent = message;
+            toast.classList.add("is-visible");
+
+            window.clearTimeout(showToast.timeoutId);
+
+            showToast.timeoutId =
+                window.setTimeout(() => {
+                    toast.classList.remove("is-visible");
+                }, 2600);
+        }
+
+        /**
+         * تشغيل وظائف السلة والمفضلة.
+         */
+        function initializeStoreActions() {
+            let cartCount = 0;
+
+            const cartCounter =
+                document.getElementById("cartCounter");
+
+            const addToCartButtons =
+                document.querySelectorAll(
+                    ".add-to-cart-button"
+                );
+
+            const favoriteButtons =
+                document.querySelectorAll(
+                    ".favorite-button"
+                );
+
+            addToCartButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const productName =
+                        button.dataset.product || "المنتج";
+
+                    cartCount += 1;
+
+                    if (cartCounter) {
+                        cartCounter.textContent =
+                            String(cartCount);
+                    }
+
+                    showToast(
+                        `تمت إضافة ${productName} إلى السلة.`
+                    );
+                });
+            });
+
+            favoriteButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const isFavorite =
+                        button.classList.toggle(
+                            "is-favorite"
+                        );
+
+                    const icon =
+                        button.querySelector("i");
+
+                    if (icon) {
+                        icon.className = isFavorite
+                            ? "fa-solid fa-heart"
+                            : "fa-regular fa-heart";
+                    }
+
+                    button.setAttribute(
+                        "aria-label",
+                        isFavorite
+                            ? "إزالة من المفضلة"
+                            : "إضافة إلى المفضلة"
+                    );
+                });
+            });
+        }
+
+        /**
+         * تشغيل نافذة البحث وفلترة المنتجات.
+         */
+        function initializeSearch() {
+            const searchButton =
+                document.getElementById("searchButton");
+
+            const searchOverlay =
+                document.getElementById("searchOverlay");
+
+            const closeSearchButton =
+                document.getElementById(
+                    "closeSearchButton"
+                );
+
+            const searchInput =
+                document.getElementById(
+                    "productSearchInput"
+                );
+
+            if (
+                !searchButton ||
+                !searchOverlay ||
+                !closeSearchButton ||
+                !searchInput
+            ) {
+                console.warn(
+                    "بعض عناصر البحث غير متاحة."
+                );
+
+                return;
+            }
+
+            const productCards =
+                document.querySelectorAll(".product-card");
+
+            const openSearch = () => {
+                searchOverlay.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+
+                window.setTimeout(() => {
+                    searchInput.focus();
+                }, 100);
+            };
+
+            const closeSearch = () => {
+                searchOverlay.classList.remove("is-open");
+                document.body.style.overflow = "";
+                searchInput.value = "";
+
+                productCards.forEach((card) => {
+                    card.hidden = false;
+                });
+            };
+
+            searchButton.addEventListener(
+                "click",
+                openSearch
+            );
+
+            closeSearchButton.addEventListener(
+                "click",
+                closeSearch
+            );
+
+            searchOverlay.addEventListener(
+                "click",
+                (event) => {
+                    if (event.target === searchOverlay) {
+                        closeSearch();
+                    }
+                }
+            );
+
+            document.addEventListener(
+                "keydown",
+                (event) => {
+                    if (
+                        event.key === "Escape" &&
+                        searchOverlay.classList.contains(
+                            "is-open"
+                        )
+                    ) {
+                        closeSearch();
+                    }
+                }
+            );
+
+            searchInput.addEventListener("input", () => {
+                const query = searchInput.value
+                    .trim()
+                    .toLocaleLowerCase("ar");
+
+                productCards.forEach((card) => {
+                    const productName =
+                        card.textContent
+                            .toLocaleLowerCase("ar");
+
+                    card.hidden =
+                        query.length > 0 &&
+                        !productName.includes(query);
+                });
+            });
+        }
+
+        /**
+         * زر تشغيل وإيقاف فيديو البنر.
+         */
+        function initializeHeroVideo() {
+            const video =
+                document.getElementById("heroVideo");
+
+            const control =
+                document.getElementById(
+                    "heroVideoControl"
+                );
+
+            if (!video || !control) {
+                return;
+            }
+
+            const icon = control.querySelector("i");
+
+            const updateControl = () => {
+                const isPaused = video.paused;
+
+                control.setAttribute(
+                    "aria-label",
+                    isPaused
+                        ? "تشغيل الفيديو"
+                        : "إيقاف الفيديو"
+                );
+
+                if (icon) {
+                    icon.className = isPaused
+                        ? "fa-solid fa-play"
+                        : "fa-solid fa-pause";
+                }
+            };
+
+            control.addEventListener(
+                "click",
+                async () => {
+                    try {
+                        if (video.paused) {
+                            await video.play();
+                        } else {
+                            video.pause();
+                        }
+
+                        updateControl();
+                    } catch (error) {
+                        console.error(
+                            "تعذر تشغيل الفيديو:",
+                            error
+                        );
+
+                        showToast(
+                            "تعذر تشغيل الفيديو."
+                        );
+                    }
+                }
+            );
+
+            video.addEventListener(
+                "play",
+                updateControl
+            );
+
+            video.addEventListener(
+                "pause",
+                updateControl
+            );
+
+            video.addEventListener(
+                "error",
+                () => {
+                    control.hidden = true;
+
+                    console.error(
+                        "تعذر تحميل الفيديو من media/tttttt.mp4"
+                    );
+                }
+            );
+
+            /*
+             * عند تفعيل تقليل الحركة في النظام،
+             * نتوقف عن التشغيل التلقائي.
+             */
+            const reducedMotion =
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                );
+
+            if (reducedMotion.matches) {
+                video.pause();
+            }
+
+            updateControl();
+        }
+
+        /**
+         * تشغيل الصفحة.
+         */
+        async function initializePage() {
+            const results = await Promise.all([
+                loadComponent(
+                    "headerPlaceholder",
+                    "header.html"
+                ),
+                loadComponent(
+                    "footerPlaceholder",
+                    "footer.html"
+                )
+            ]);
+
+            const headerLoaded = results[0];
+
+            initializeStoreActions();
+            initializeHeroVideo();
+
+            if (headerLoaded) {
+                initializeSearch();
+            }
+        }
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+                initializePage().catch((error) => {
+                    console.error(
+                        "حدث خطأ أثناء تهيئة الصفحة:",
+                        error
+                    );
+
+                    showToast(
+                        "حدث خطأ غير متوقع أثناء تشغيل الموقع."
+                    );
+                });
+            }
+        );
+    </script>
+</body>
+</html>

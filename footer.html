@@ -1,0 +1,561 @@
+<!-- ==========================================
+     footer.html
+     الشريط السفلي لموقع المنزل الراقي
+=========================================== -->
+
+<style>
+    .site-footer {
+        position: relative;
+        overflow: hidden;
+        color: #fffaf3;
+        background:
+            radial-gradient(
+                circle at 15% 20%,
+                rgba(180, 122, 72, 0.2),
+                transparent 30%
+            ),
+            linear-gradient(
+                135deg,
+                #17100d 0%,
+                #3b2519 48%,
+                #1d1410 100%
+            );
+        border-top: 1px solid rgba(217, 170, 104, 0.3);
+    }
+
+    .site-footer::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.08;
+        background-image:
+            repeating-linear-gradient(
+                15deg,
+                transparent 0,
+                transparent 18px,
+                rgba(255, 255, 255, 0.4) 19px,
+                transparent 20px
+            );
+    }
+
+    .footer-content {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 32px));
+        margin: auto;
+        padding: 70px 0 40px;
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr 0.9fr 1.2fr;
+        gap: 42px;
+    }
+
+    .footer-title {
+        position: relative;
+        margin: 0 0 23px;
+        padding-bottom: 11px;
+        color: #fffaf2;
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+
+    .footer-title::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 42px;
+        height: 3px;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #d9aa68, #9d6640);
+    }
+
+    .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 20px;
+    }
+
+    .footer-brand-icon {
+        width: 53px;
+        height: 53px;
+        display: grid;
+        place-items: center;
+        border-radius: 17px;
+        color: #342015;
+        background: linear-gradient(145deg, #f5d9b6, #c89050);
+        font-size: 25px;
+    }
+
+    .footer-brand-name {
+        font-size: 1.4rem;
+        font-weight: 800;
+    }
+
+    .footer-description {
+        max-width: 390px;
+        margin: 0;
+        color: rgba(255, 250, 243, 0.69);
+        font-size: 0.94rem;
+        line-height: 2;
+    }
+
+    .social-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .social-link {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        color: #fff9f0;
+        text-decoration: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        transition:
+            transform 0.25s ease,
+            background 0.25s ease,
+            color 0.25s ease;
+    }
+
+    .social-link:hover {
+        color: #2c1b12;
+        background: #d9aa68;
+        transform: translateY(-4px);
+    }
+
+    .footer-links,
+    .contact-list {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .footer-links li:not(:last-child),
+    .contact-list li:not(:last-child) {
+        margin-bottom: 13px;
+    }
+
+    .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 250, 243, 0.72);
+        text-decoration: none;
+        font-size: 0.91rem;
+        transition:
+            color 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .footer-links a::before {
+        content: "‹";
+        color: #d9aa68;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .footer-links a:hover {
+        color: #ffffff;
+        transform: translateX(-4px);
+    }
+
+    .contact-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        color: rgba(255, 250, 243, 0.72);
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    .contact-list i {
+        width: 18px;
+        margin-top: 5px;
+        color: #d9aa68;
+        text-align: center;
+    }
+
+    .newsletter-description {
+        margin: 0 0 18px;
+        color: rgba(255, 250, 243, 0.68);
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    .newsletter-form {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 5px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .newsletter-input {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 12px;
+        color: #fffaf3;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        font-family: inherit;
+        font-size: 0.88rem;
+    }
+
+    .newsletter-input::placeholder {
+        color: rgba(255, 250, 243, 0.45);
+    }
+
+    .newsletter-button {
+        width: 44px;
+        height: 42px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 11px;
+        cursor: pointer;
+        color: #342015;
+        background: linear-gradient(145deg, #ebc38f, #be8045);
+        font-size: 16px;
+        transition:
+            transform 0.25s ease,
+            filter 0.25s ease;
+    }
+
+    .newsletter-button:hover {
+        filter: brightness(1.08);
+        transform: scale(1.04);
+    }
+
+    .newsletter-message {
+        min-height: 22px;
+        margin: 10px 2px 0;
+        color: #eac795;
+        font-size: 0.79rem;
+    }
+
+    .footer-bottom {
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-bottom-container {
+        width: min(1180px, calc(100% - 32px));
+        min-height: 72px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        color: rgba(255, 250, 243, 0.56);
+        font-size: 0.84rem;
+    }
+
+    .footer-bottom-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .footer-bottom-links a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .footer-bottom-links a:hover {
+        color: #e3b77c;
+    }
+
+    .back-to-top {
+        position: fixed;
+        left: 22px;
+        bottom: 22px;
+        z-index: 900;
+        width: 45px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 14px;
+        cursor: pointer;
+        color: #342015;
+        background: linear-gradient(145deg, #f0ca99, #bd7d43);
+        box-shadow: 0 12px 25px rgba(47, 27, 16, 0.32);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .back-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+        .footer-content {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 620px) {
+        .footer-content {
+            width: min(100% - 26px, 1180px);
+            padding-top: 55px;
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        .footer-bottom-container {
+            width: min(100% - 26px, 1180px);
+            padding: 19px 0;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .footer-bottom-links {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .back-to-top {
+            left: 14px;
+            bottom: 14px;
+        }
+    }
+</style>
+
+<footer class="site-footer" id="contact">
+    <div class="footer-content">
+        <section aria-labelledby="footerAboutTitle">
+            <div class="footer-brand">
+                <span class="footer-brand-icon" aria-hidden="true">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </span>
+
+                <span class="footer-brand-name">المنزل الراقي</span>
+            </div>
+
+            <h2 class="footer-title" id="footerAboutTitle">
+                جمال يبدأ من التفاصيل
+            </h2>
+
+            <p class="footer-description">
+                متجر متخصص في توفير المنتجات المنزلية المختارة بعناية،
+                لنمنح منزلك لمسة من الأناقة والراحة والجودة التي تستحقها.
+            </p>
+
+            <div class="social-links" aria-label="حسابات التواصل الاجتماعي">
+                <a class="social-link" href="#" aria-label="إنستغرام">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a class="social-link" href="#" aria-label="إكس">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a class="social-link" href="#" aria-label="سناب شات">
+                    <i class="fa-brands fa-snapchat"></i>
+                </a>
+
+                <a class="social-link" href="#" aria-label="واتساب">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </section>
+
+        <section aria-labelledby="footerLinksTitle">
+            <h2 class="footer-title" id="footerLinksTitle">روابط مهمة</h2>
+
+            <ul class="footer-links">
+                <li><a href="#home">الصفحة الرئيسية</a></li>
+                <li><a href="#products">أحدث المنتجات</a></li>
+                <li><a href="#offers">العروض والتخفيضات</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#">سياسة الاستبدال</a></li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="footerContactTitle">
+            <h2 class="footer-title" id="footerContactTitle">تواصل معنا</h2>
+
+            <ul class="contact-list">
+                <li>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>الرياض، المملكة العربية السعودية</span>
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    <span dir="ltr">+966 50 000 0000</span>
+                </li>
+
+                <li>
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>info@almanzel-alraqi.example</span>
+                </li>
+
+                <li>
+                    <i class="fa-regular fa-clock"></i>
+                    <span>السبت إلى الخميس، 9 صباحًا – 10 مساءً</span>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="newsletterTitle">
+            <h2 class="footer-title" id="newsletterTitle">النشرة البريدية</h2>
+
+            <p class="newsletter-description">
+                اشترك ليصلك كل جديد من المنتجات والعروض الحصرية.
+            </p>
+
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+                <input
+                    class="newsletter-input"
+                    id="newsletterEmail"
+                    name="email"
+                    type="email"
+                    maxlength="120"
+                    autocomplete="email"
+                    placeholder="البريد الإلكتروني"
+                    aria-label="البريد الإلكتروني"
+                    required
+                >
+
+                <button
+                    class="newsletter-button"
+                    type="submit"
+                    aria-label="الاشتراك"
+                >
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <p
+                class="newsletter-message"
+                id="newsletterMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </section>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-container">
+            <p>
+                جميع الحقوق محفوظة ©
+                <span id="currentYear"></span>
+                المنزل الراقي
+            </p>
+
+            <div class="footer-bottom-links">
+                <a href="#">الخصوصية</a>
+                <a href="#">الشروط والأحكام</a>
+                <a href="#">سياسة الشحن</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button
+    class="back-to-top"
+    id="backToTop"
+    type="button"
+    aria-label="العودة إلى أعلى الصفحة"
+    title="العودة إلى الأعلى"
+>
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script>
+    (() => {
+        "use strict";
+
+        const currentYear = document.getElementById("currentYear");
+        const backToTopButton = document.getElementById("backToTop");
+        const newsletterForm = document.getElementById("newsletterForm");
+        const newsletterEmail = document.getElementById("newsletterEmail");
+        const newsletterMessage = document.getElementById("newsletterMessage");
+
+        if (currentYear) {
+            currentYear.textContent = new Date().getFullYear();
+        }
+
+        if (backToTopButton) {
+            const updateBackToTopVisibility = () => {
+                backToTopButton.classList.toggle(
+                    "is-visible",
+                    window.scrollY > 450
+                );
+            };
+
+            window.addEventListener("scroll", updateBackToTopVisibility, {
+                passive: true
+            });
+
+            backToTopButton.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+
+            updateBackToTopVisibility();
+        }
+
+        if (
+            newsletterForm &&
+            newsletterEmail &&
+            newsletterMessage
+        ) {
+            newsletterForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                const email = newsletterEmail.value.trim();
+                const validEmailPattern =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+                if (!email) {
+                    newsletterMessage.textContent =
+                        "يرجى إدخال بريدك الإلكتروني.";
+
+                    newsletterEmail.focus();
+                    return;
+                }
+
+                if (
+                    email.length > 120 ||
+                    !validEmailPattern.test(email)
+                ) {
+                    newsletterMessage.textContent =
+                        "يرجى إدخال بريد إلكتروني صحيح.";
+
+                    newsletterEmail.focus();
+                    return;
+                }
+
+                newsletterMessage.textContent =
+                    "تم تسجيل اشتراكك بنجاح، شكرًا لك.";
+
+                newsletterForm.reset();
+            });
+        }
+    })();
+</script>
